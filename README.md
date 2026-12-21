@@ -10,8 +10,8 @@ The kernel of [LuxOS](https://lsl.lux-ai.cz/luxos/) (`linux-luxos`), built autom
 - **Source:** stable Linux from kernel.org, signature checked against Linus Torvalds' and
   Greg Kroah-Hartman's keys, plus the LuxOS patch set of the series in
   [`recipe/patches/<series>/`](recipe/patches) (applied in file name order, exactly, without fuzz).
-- **Patches** ([`SOURCES`](recipe/patches/7.3/SOURCES) lists each one and where it comes from):
-  - from [CachyOS](https://github.com/CachyOS/linux) (branches `7.3/cachy`, `7.3/sched`, `7.3/zram` and
+- **Patches** ([`SOURCES`](recipe/patches/7.4/SOURCES) lists each one and where it comes from):
+  - from [CachyOS](https://github.com/CachyOS/linux) (branches `7.4/cachy`, `7.4/zram`, `7.4/fixes` and
     `kernel-patches`): BORE scheduler (used whenever scx_lavd is not running), CachyOS desktop tunables
     (`CONFIG_CACHY`: EEVDF slices for interactivity, lru-gen protects the working set on low memory, no
     proactive compaction / watermark boosting, bigger readahead, no swap-in readahead for zram), `-O3`,

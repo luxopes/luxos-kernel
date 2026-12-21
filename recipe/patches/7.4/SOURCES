@@ -1,0 +1,49 @@
+# patch | subject | origin
+0010-add-sysctl-to-allow-disabling-unprivileged-clone-newuser.patch | add sysctl to allow disabling unprivileged CLONE_NEWUSER | CachyOS/linux 7.4/cachy 231c8ea46ddc
+0020-kconfig-add-config-cachy.patch | Kconfig: Add CONFIG_CACHY | CachyOS/linux 7.4/cachy 6eb097466db8
+0030-mm-increase-vm-readahead-pages-to-256k.patch | mm: Increase VM_READAHEAD_PAGES to 256K | CachyOS/linux 7.4/cachy c1e6b6704b03
+0040-cachy-sched-fair-tweak-eevdf-for-interactivity.patch | CACHY: sched/fair: Tweak EEVDF for interactivity | CachyOS/linux 7.4/cachy afb3309cd992
+0050-kconfig-restore-config-optimize-for-performance-o3.patch | Kconfig: Restore CONFIG_OPTIMIZE_FOR_PERFORMANCE_O3 | CachyOS/linux 7.4/cachy 9013b6732fb7
+0060-input-evdev-use-call-rcu-when-detaching-client.patch | Input: evdev - use call_rcu when detaching client | CachyOS/linux 7.4/cachy 904622c78578
+0070-cachy-enable-background-reclaim-of-hugepages.patch | CACHY: Enable background reclaim of hugepages | CachyOS/linux 7.4/cachy 77758a5f968f
+0080-cachy-disable-watermark-boosting-by-default.patch | CACHY: Disable watermark boosting by default | CachyOS/linux 7.4/cachy e059b8013a18
+0090-cachy-disable-proactive-compaction-by-default.patch | CACHY: Disable proactive compaction by default | CachyOS/linux 7.4/cachy e788b48e8add
+0100-drm-amd-move-amd-private-color-to-kconfig.patch | drm/amd: Move AMD_PRIVATE_COLOR to Kconfig | CachyOS/linux 7.4/cachy e6be7131d072
+0110-intel-pstate-implement-enable-parameter.patch | intel-pstate: Implement "enable" parameter | CachyOS/linux 7.4/cachy 5836dd69edd5
+0120-cachy-disable-split-lock-mitigation-by-default.patch | CACHY: Disable split lock mitigation by default | CachyOS/linux 7.4/cachy 7c8bbc573b06
+0130-acpi-processor-disable-bus-master-check-for-amd.patch | ACPI: processor: Disable bus master check for AMD | CachyOS/linux 7.4/cachy cad701e761ad
+0140-cachy-mm-lru-gen-protect-the-working-set-of-the-last-100-jif.patch | CACHY: mm: lru-gen: Protect the working set of the last 100 jiffies | CachyOS/linux 7.4/cachy 61cdf75e596b
+0150-readdir-add-unlikely-hint-on-len-check.patch | readdir: add unlikely hint on len check | CachyOS/linux 7.4/cachy ed7941f022f6
+0160-sched-core-add-some-branch-hints-based-on-gcov-analysis.patch | sched/core: add some branch hints based on gcov analysis | CachyOS/linux 7.4/cachy c68596b3d5f0
+0170-list-mark-some-functions-as-always-inline.patch | list: Mark some functions as __always_inline | CachyOS/linux 7.4/cachy 7d08a1d2c28c
+0180-mm-swap-state-disable-swap-in-readahead.patch | mm/swap_state: Disable swap-in readahead | CachyOS/linux 7.4/cachy cc0aea4d480a
+0190-x86-implement-tsc-directsync-for-systems-without-ia32-tsc-ad.patch | x86: implement tsc=directsync for systems without IA32_TSC_ADJUST | CachyOS/linux 7.4/cachy 558e6ecb0a51
+0200-x86-touch-clocksource-watchdog-after-syncing-tscs.patch | x86: touch clocksource watchdog after syncing TSCs | CachyOS/linux 7.4/cachy 1eaed841f055
+0210-x86-save-restore-tsc-counter-value-during-sleep-wake.patch | x86: save/restore TSC counter value during sleep/wake | CachyOS/linux 7.4/cachy 4a54b10c116e
+0220-x86-only-restore-tsc-if-we-have-ia32-tsc-adjust-or-directsyn.patch | x86: only restore TSC if we have IA32_TSC_ADJUST or directsync enabled | CachyOS/linux 7.4/cachy 4f047e59bf90
+0230-x86-don-t-check-for-random-warps-if-using-direct-sync.patch | x86: don't check for random warps if using direct sync | CachyOS/linux 7.4/cachy b2fe07cd61da
+0240-x86-revert-extra-time-added-to-check-for-tsc-wraps.patch | x86: revert extra time added to check for tsc wraps | CachyOS/linux 7.4/cachy aa35f6d8970e
+0250-rust-allow-btf-generation-with-rust-lto.patch | rust: Allow BTF generation with Rust + LTO | CachyOS/linux 7.4/cachy 5da86c6ef02e
+0290-zram-prefix-backends-printk-s.patch | zram: prefix backends printk-s | CachyOS/linux 7.4/zram 617b472b315e
+0295-zram-remove-debugfs-entry-on-init-failure.patch | zram: remove debugfs entry on init failure | CachyOS/linux 7.4/zram d6e6dc67268c
+0300-zram-reset-writeback-state-in-zram_reset_device.patch | zram: reset writeback state in zram_reset_device() | CachyOS/linux 7.4/zram 1a9a1c3af30d
+0305-zram-move-mark_slot_accessed-under-existing-slot-lock-sectio.patch | zram: move mark_slot_accessed() under existing slot lock sections | CachyOS/linux 7.4/zram 7b9eef800940
+0310-zram-remove-stale-warn_on-from-zram_read_page.patch | zram: remove stale WARN_ON() from zram_read_page() | CachyOS/linux 7.4/zram 7bf5ed4513f9
+0315-zram-zstd-do-not-allocate-empty-c-d-dictionaries.patch | zram: zstd: do not allocate empty C/D-dictionaries | CachyOS/linux 7.4/zram 0d4df8ba512e
+0320-zram-lz4hc-pre-initialize-dictionary-stream-in-setup_params.patch | zram: lz4hc: pre-initialize dictionary stream in setup_params | CachyOS/linux 7.4/zram 21b0b9b299ea
+0325-zram-lz4-use-lz4_decompress_safe_usingdict.patch | zram: lz4: use LZ4_decompress_safe_usingDict() | CachyOS/linux 7.4/zram 080baf4097fc
+0330-zram-lz4hc-use-lz4_decompress_safe_usingdict.patch | zram: lz4hc: use LZ4_decompress_safe_usingDict() | CachyOS/linux 7.4/zram 0c718928b646
+0335-zram-zstd-do-not-use-kvzalloc-for-zstd-allocations.patch | zram: zstd: do not use kvzalloc() for zstd allocations | CachyOS/linux 7.4/zram 1d6f9adafd04
+0340-zram-split-zcomp-into-separate-r-w-streams.patch | zram: split zcomp into separate R/W streams | CachyOS/linux 7.4/zram e2f9eba1f037
+0345-zram-introduce-shared-decompression-streams.patch | zram: introduce shared decompression streams | CachyOS/linux 7.4/zram 0187bd1f530d
+0350-zram-allocate-bounce-buffer-for-spanning-objects.patch | zram: allocate bounce buffer for spanning objects | CachyOS/linux 7.4/zram f7a0cdd67351
+0355-zram-borrow-idle-decompression-streams-in-exclusive-mode.patch | zram: borrow idle decompression streams in exclusive mode | CachyOS/linux 7.4/zram fce02b4c9978
+0360-zram-use-a-singleton-compression-context-for-recompression.patch | zram: use a singleton compression context for recompression | CachyOS/linux 7.4/zram 9006b04bb4b0
+0365-zram-fix-quadratic-writeback-bitmap-search.patch | zram: fix quadratic writeback bitmap search | CachyOS/linux 7.4/zram 5e8e0159573c
+0370-zram-lz4-lz4hc-accept-dictionaries-of-more-than-64-kib.patch | zram: lz4/lz4hc: accept dictionaries of more than 64 KiB | CachyOS/linux 7.4/zram 0fb9866775a9
+0415-revert-drm-gud-validate-tv-mode-names-clang-o3.patch | Revert "drm/gud: validate TV mode names before creating enum property" | CachyOS/linux 7.4/fixes 303a243dbd6e
+0420-pci-add-intel-remapped-nvme-device-support.patch | PCI: Add Intel remapped NVMe device support | CachyOS/linux 7.4/cachy b95e69f54e20
+0430-kbuild-llvm-loop-pipelining-also-at-thinlto-link-time-build.patch | kbuild: LLVM loop pipelining, also at ThinLTO link time; build fix for bus master check | luxos (own, see the patch description)
+0440-sched-bore-burst-oriented-response-enhancer.patch | sched: BORE (Burst-Oriented Response Enhancer) | CachyOS/kernel-patches 7.4/sched/0001-bore-cachy.patch
+0445-kbuild-clang-external-modules-build-as-with-gcc.patch | kbuild: clang: let external modules (DKMS, e.g. NVIDIA 470) build as with gcc | luxos (own, see the patch description)
+0460-alsa-hda-realtek-asus-x515ma-internal-mic.patch | ALSA: hda/realtek: Fix internal mic on ASUS VivoBook X515MA (1043:1f8e) | luxos (own, see the patch description)

@@ -1,0 +1,25 @@
+From: Antonin Tomecek <bambiliarda@gmail.com>
+Date: Sat, 12 Dec 2026 14:50:00 +0100
+Subject: [PATCH] ALSA: hda/realtek: Fix internal mic on ASUS VivoBook X515MA
+
+The X515MA (1043:1f8e, ALC256) has its internal mic on pin 0x1b. Without an
+entry of its own it matches the generic ASUS pin quirk, whose
+ALC256_FIXUP_ASUS_MIC also turns pin 0x13 into an internal mic. Nothing is
+connected there, and as the lower pin it becomes the default input, so
+recordings are silent.
+
+Use ALC256_FIXUP_ASUS_MIC_NO_PRESENCE like the other X515 models: pin 0x13
+stays unused and 0x1b is the only internal mic.
+
+Signed-off-by: Antonin Tomecek <bambiliarda@gmail.com>
+---
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8067,6 +8067,7 @@
+ 	SND_PCI_QUIRK(0x1043, 0x1f1f, "ASUS H7604JI/JV/J3D", ALC245_FIXUP_CS35L41_SPI_2),
+ 	SND_PCI_QUIRK(0x1043, 0x1f62, "ASUS UX7602ZM", ALC245_FIXUP_CS35L41_SPI_2),
+ 	SND_PCI_QUIRK(0x1043, 0x1f63, "ASUS P5405CSA", ALC245_FIXUP_CS35L41_SPI_2),
++	SND_PCI_QUIRK(0x1043, 0x1f8e, "ASUS VivoBook X515MA", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1043, 0x1f92, "ASUS ROG Flow X16", ALC289_FIXUP_ASUS_GA401),
+ 	SND_PCI_QUIRK(0x1043, 0x1fb3, "ASUS ROG Flow Z13 GZ302EA", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x1043, 0x3011, "ASUS B5605CVA", ALC245_FIXUP_CS35L41_SPI_2),

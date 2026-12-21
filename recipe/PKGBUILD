@@ -50,7 +50,9 @@ prepare() {
 
   # LuxOS patch set of this series, in file name order; a patch that does not apply exactly (no fuzz)
   # fails the build - a new point release that conflicts must be looked at, not guessed
-  local series=${pkgver%.*} p
+  # series = the first two numbers: 7.4.2 -> 7.4, and 7.4 (the .0 release) stays 7.4
+  local series p
+  series=$(cut -d. -f1-2 <<< "$pkgver")
   [[ -d $startdir/patches/$series ]] || { echo "No LuxOS patches for Linux $series (patches/$series)" >&2; return 1; }
   for p in "$startdir"/patches/$series/*.patch; do
     echo "Applying ${p##*/}"

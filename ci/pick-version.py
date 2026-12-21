@@ -10,7 +10,8 @@ Policy:
     the first point releases fix most regressions found after the .0 release.
   - Until then the series LuxOS already ships keeps getting its newest point release (security and
     bug fixes are never held back).
-  - Never go back to an older series (no downgrade from 7.2 to 6.18).
+  - Never go back to an older series (no downgrade from 7.2 to 6.18), also after a series was built by
+    hand (--force) before kernel.org lists it as stable.
   - Each version is built once per recipe revision (tag v<version>-<pkgrel>).
   - Only series that have the LuxOS patch set (recipe/patches/<series>/); a new series waits until its
     patches are added, the current one keeps getting point releases.
@@ -65,13 +66,19 @@ def choose(releases, tags, patched=None):
     usable.sort(reverse=True)
     newest_t, newest_v, _ = usable[0]
 
-    shipped = []
+    shipped = {}
     for tag in tags:
         if tag.startswith("v") and "-" in tag:
-            t = vtuple(tag[1:].split("-", 1)[0])
+            v = tag[1:].split("-", 1)[0]
+            t = vtuple(v)
             if t:
-                shipped.append(t)
+                shipped[t] = v
     current = max(shipped) if shipped else None
+
+    # A series built by hand before kernel.org calls it stable (7.4 while it is still "mainline"):
+    # stay on it until its point releases come, never go back to the older stable series
+    if current and series(current) > series(newest_t):
+        return shipped[current], f"series {current[0]}.{current[1]} is newer than the newest stable release {newest_v}"
 
     by_series = {}
     for t, v, _m in usable:
