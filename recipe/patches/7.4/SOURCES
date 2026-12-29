@@ -47,3 +47,4 @@
 0440-sched-bore-burst-oriented-response-enhancer.patch | sched: BORE (Burst-Oriented Response Enhancer) | CachyOS/kernel-patches 7.4/sched/0001-bore-cachy.patch
 0445-kbuild-clang-external-modules-build-as-with-gcc.patch | kbuild: clang: let external modules (DKMS, e.g. NVIDIA 470) build as with gcc | luxos (own, see the patch description)
 0460-alsa-hda-realtek-asus-x515ma-internal-mic.patch | ALSA: hda/realtek: Fix internal mic on ASUS VivoBook X515MA (1043:1f8e) | luxos (own, see the patch description)
+0470-nvme-pci-align-small-prp-lists-to-512-bytes.patch | nvme-pci: align small PRP lists to 512 bytes on all drives | luxos (own, see the patch description)

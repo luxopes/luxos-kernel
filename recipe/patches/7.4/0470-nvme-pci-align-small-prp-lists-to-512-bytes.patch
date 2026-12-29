@@ -1,0 +1,41 @@
+From: Antonin Tomecek <bambiliarda@gmail.com>
+Date: Tue, 29 Dec 2026 06:10:00 +0100
+Subject: [PATCH] nvme-pci: align small PRP lists to 512 bytes on all drives
+
+Linux 7.4 no longer limits requests to 128 KiB (2e8e30b3cf9f), so a 132 KiB
+request fills a 256-byte PRP list. Many SSDs read past the end of the full
+list. At the end of a page that is another, unrelated page: AMD-Vi logs
+IO_PAGE_FAULT, and btrfs found damaged data on a Kingston NV3.
+
+NVME_QUIRK_DMAPOOL_ALIGN_512 stops it, but new affected drives keep being
+reported (Kingston NV2 and NV3, Intel 670p, UMIS, ADATA). Use the alignment
+for all of them, it costs 256 bytes per list.
+
+Link: https://github.com/CachyOS/linux-cachyos/issues/1257
+Link: https://github.com/CachyOS/linux-cachyos/issues/1263
+Signed-off-by: Antonin Tomecek <bambiliarda@gmail.com>
+---
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -596,7 +596,6 @@
+ nvme_setup_descriptor_pools(struct nvme_dev *dev, int numa_node)
+ {
+ 	struct nvme_descriptor_pools *pools;
+-	size_t small_align = NVME_SMALL_POOL_SIZE;
+ 
+ 	if (numa_node == NUMA_NO_NODE)
+ 		numa_node = 0;
+@@ -611,11 +610,9 @@
+ 	if (!pools->large)
+ 		return ERR_PTR(-ENOMEM);
+ 
+-	if (dev->ctrl.quirks & NVME_QUIRK_DMAPOOL_ALIGN_512)
+-		small_align = 512;
+-
++	/* Some SSDs read past the end of a full PRP list: keep it off the end of the page */
+ 	pools->small = dma_pool_create_node("nvme descriptor small", dev->dev,
+-			NVME_SMALL_POOL_SIZE, small_align, 0, numa_node);
++			NVME_SMALL_POOL_SIZE, 512, 0, numa_node);
+ 	if (!pools->small) {
+ 		dma_pool_destroy(pools->large);
+ 		pools->large = NULL;
